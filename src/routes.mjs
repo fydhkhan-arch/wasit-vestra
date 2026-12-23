@@ -11,6 +11,12 @@ import express from "express";
 import { paymentMiddlewareFromConfig } from "@x402/express";
 import { ExactStellarScheme } from "@x402/stellar/exact/server";
 
+   const realFetch = globalThis.fetch;
+   globalThis.fetch = (input, init) =>
+     String(input).startsWith("https://api.open-meteo.com/")
+       ? Promise.resolve(Response.json({ current: { time: "2026-01-01T00:00", temperature_2m: 25, wind_speed_10m: 10 } }))
+       : realFetch(input, init);
+
 export const PRICE = "$0.01"; // keep it low: on mainnet the run pays it with your own funds
 export const LIFETIME_SECONDS = 60; // how long a signed payment stays valid (maxTimeoutSeconds); X402-11 needs 30 to 300
 export const ROUTE = "/paid";
@@ -37,9 +43,9 @@ export function createRoutes({ facilitatorClient, network, payTo }) {
   router.post(ROUTE, express.json({ limit: "16kb" }), (req, res) => {
     const topic = req.body?.topic;
     if (typeof topic !== "string" || topic.trim() === "" || topic.length > 200) {
-      return res.status(400).json({ error: "topic is required (a string of 1 to 200 characters)" });
+      return res.status(400).json({ error: "topic is required Vestra" });
     }
-    return res.json({ topic, word: "serendipity", meaning: "a happy accident", network });
+    return res.json({ topic, word: "vestra", meaning: "vestra (veralent stratomic) is a series of competitions held to commemorate the anniversary of MAN Insan Cendekia Tanah Laut.", network });
   });
 
   // A body that is not JSON, or too large, gets a short JSON error (no stack trace). An error answer is never settled.

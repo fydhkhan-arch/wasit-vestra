@@ -14,7 +14,7 @@
       "network": "stellar:testnet",
       "operatedByMe": true,
       "pinned": {
-        "payTo": "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF",
+        "payTo": "GCCZCYR2PPNLIAUZD43SMPHWRGKT4ZHOGA2EPULZF2O6GLNDBVAKIXYF",
         "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
       }
     },
@@ -25,7 +25,7 @@
       "rpcUrl": "https://mainnet.sorobanrpc.com",
       "maxRunUsd": 1,
       "pinned": {
-        "payTo": "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF",
+        "payTo": "GCCZCYR2PPNLIAUZD43SMPHWRGKT4ZHOGA2EPULZF2O6GLNDBVAKIXYF",
         "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"
       }
     }
@@ -37,7 +37,7 @@
       "path": "/paid",
       "method": "POST",
       "body": {
-        "topic": "stellar"
+        "topic": "vestra"
       },
       "reject": {
         "body": {

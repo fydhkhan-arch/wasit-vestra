@@ -79,9 +79,9 @@ for (const network of ["stellar:testnet", "stellar:pubnet"]) {
 
 test("a valid request with a payment is answered 200 and settled once", async () => {
   await withSeller("stellar:testnet", async ({ url, facilitator }) => {
-    const response = await pay(url, await challenge(url), JSON.stringify({ topic: "stellar" }));
+    const response = await pay(url, await challenge(url), JSON.stringify({ topic: "vestra" }));
     assert.equal(response.status, 200);
-    assert.equal((await response.json()).topic, "stellar");
+    assert.equal((await response.json()).topic, "vestra");
     assert.deepEqual(facilitator.calls, { verify: 1, settle: 1 });
   });
 });
